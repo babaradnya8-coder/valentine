@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)file:///C:/Users/HP/Desktop/aa.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>valentine 💗</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Comic Sans MS", Arial, sans-serif;
+  overflow: hidden;
+  cursor: none; /* hide default cursor */
+}
+
+.screen {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: hotpink;
+  color: white;
+  cursor: pointer;
+  margin: 12px;
+  box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+}
+
+/* NO BUTTON */
+#noBtn {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* BACKGROUND FLOATING HEARTS */
+.bg-heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear forwards;
+  opacity: 0.8;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* CURSOR HEART */
+.cursor-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 18px;
+  animation: fadeOut 1s linear forwards;
+  z-index: 10;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.4); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND HEARTS -->
+<script>
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "bg-heart";
+  heart.innerText = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+<!-- SORRY -->
+<div class="screen hidden" id="sorry">
+  <h2>i’m sorry 🥺</h2>
+  <p>it was my fault</p>
+  <p>i said too much</p>
+  <p>and it’s valentine’s… 💗</p>
+  <p>are you still mad?</p>
+  <button onclick="goNext()">it’s okay 💕</button>
+</div>
+
+<!-- VALENTINE -->
+<div class="screen hidden" id="valentine">
+  <h2>will u be my valentine cutu car💗</h2>
+  <button onclick="startLove()">YES 💖</button>
+  <button id="noBtn" style="left: 62.7493vw; top: 55.0724vh;">NO 😶</button>
+</div>
+
+<!-- LOVE -->
+<div class="screen" id="love"><div style="font-size: 14px; color: hotpink;">i love you</div><div style="font-size: 22px; color: hotpink;">i love you</div><div style="font-size: 30px; color: hotpink;">i love you</div><div style="font-size: 38px; color: hotpink;">i love you</div><div style="font-size: 46px; color: hotpink;">i love you</div><div style="font-size: 54px; color: hotpink;">i love you</div><div style="font-size: 62px; color: hotpink;">i love you</div><div style="font-size: 70px; color: hotpink;">i love you</div><div style="font-size: 78px; color: hotpink;">i love you</div><div style="font-size: 86px; color: hotpink;">i love you</div><div style="font-size: 94px; color: hotpink;">i love you</div><div style="font-size: 102px; color: hotpink;">i love you</div><div style="font-size: 110px; color: hotpink;">i love you</div><div style="font-size: 118px; color: hotpink;">i love you</div><div style="font-size: 126px; color: hotpink;">i love you</div><div style="font-size: 134px; color: hotpink;">i love you</div><div style="font-size: 70px; color: deeppink; margin-top: 20px;">I LOVE YOU 💗💗💗</div></div>
+
+<script>
+/* HEART CURSOR TRAIL */
+document.addEventListener("mousemove", (e) => {
+  const heart = document.createElement("div");
+  heart.className = "cursor-heart";
+  heart.innerText = "💗";
+  heart.style.left = e.clientX + "px";
+  heart.style.top = e.clientY + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 1000);
+});
+
+/* PAGE FLOW */
+function goNext() {
+  document.getElementById("sorry").classList.add("hidden");
+  document.getElementById("valentine").classList.remove("hidden");
+  moveNo();
+}
+
+const noBtn = document.getElementById("noBtn");
+
+function moveNo() {
+  noBtn.style.left = Math.random() * 70 + "vw";
+  noBtn.style.top = Math.random() * 60 + "vh";
+}
+
+document.addEventListener("mousemove", () => {
+  moveNo();
+});
+
+/* LOVE SPAM */
+function startLove() {
+  document.getElementById("valentine").classList.add("hidden");
+  const love = document.getElementById("love");
+  love.classList.remove("hidden");
+
+  let size = 14;
+  let count = 0;
+
+  const spam = setInterval(() => {
+    const text = document.createElement("div");
+    text.innerText = "i love you";
+    text.style.fontSize = size + "px";
+    text.style.color = "hotpink";
+    love.appendChild(text);
+
+    size += 8;
+    count++;
+
+    if (count > 15) {
+      clearInterval(spam);
+      const big = document.createElement("div");
+      big.innerText = "I LOVE YOU 💗💗💗";
+      big.style.fontSize = "70px";
+      big.style.color = "deeppink";
+      big.style.marginTop = "20px";
+      love.appendChild(big);
+    }
+  }, 200);
+}
+</script>
+
+
+
+<div class="bg-heart" style="left: 15.0635vw; font-size: 23.877px;">💗</div><div class="bg-heart" style="left: 26.6809vw; font-size: 17.8914px;">💗</div><div class="bg-heart" style="left: 6.71244vw; font-size: 20.7848px;">💗</div><div class="bg-heart" style="left: 52.7502vw; font-size: 20.3606px;">💗</div><div class="bg-heart" style="left: 82.4639vw; font-size: 22.4605px;">💗</div><div class="bg-heart" style="left: 42.2284vw; font-size: 29.077px;">💗</div><div class="bg-heart" style="left: 58.1198vw; font-size: 28.2248px;">💗</div><div class="bg-heart" style="left: 69.0256vw; font-size: 33.1223px;">💗</div><div class="bg-heart" style="left: 96.9528vw; font-size: 32.7367px;">💗</div><div class="bg-heart" style="left: 76.9977vw; font-size: 21.9128px;">💗</div><div class="bg-heart" style="left: 54.9505vw; font-size: 19.3333px;">💗</div><div class="bg-heart" style="left: 47.2008vw; font-size: 34.2557px;">💗</div><div class="bg-heart" style="left: 31.0201vw; font-size: 17.1145px;">💗</div><div class="bg-heart" style="left: 70.9747vw; font-size: 18.6033px;">💗</div><div class="bg-heart" style="left: 75.1538vw; font-size: 24.5188px;">💗</div><div class="bg-heart" style="left: 49.3414vw; font-size: 26.2587px;">💗</div><div class="bg-heart" style="left: 67.8393vw; font-size: 33.5003px;">💗</div><div class="bg-heart" style="left: 92.2841vw; font-size: 26.0361px;">💗</div><div class="bg-heart" style="left: 61.7027vw; font-size: 31.639px;">💗</div><div class="bg-heart" style="left: 18.0392vw; font-size: 28.576px;">💗</div></body></html>
